@@ -280,7 +280,7 @@ MIT License
 ## 作者
 
 - **開発者**: w-udagawa
-- **チャンネル**: [Vlingual Channel](https://youtube.com/@VlingualChannel)
+- **チャンネル**: [Vlingual Channel](https://youtube.com/@bilingual4v)
 
 ## 謝辞
 
