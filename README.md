@@ -21,7 +21,7 @@ Vlingual Cardsは、YouTubeチャンネル「Vlingual Channel」の英語学習�
 - ✅ **ディープリンク** - `?video=<動画ID>` で動画の学習画面に直行（概要欄・固定コメントに貼れる）
 - ✅ **PWA対応** - ホーム画面に追加してアプリのように利用可能
 - ✅ **レスポンシブデザイン** - スマホ・タブレット・PC対応
-- ✅ **Vercel Analytics** - Cookieレスのアクセス解析。`deck_open`/`study_start`/`study_complete`/`review_start`/`video_return` の学習ファネルイベントも送信（Hobbyプランでは記録されず、Proで有効。詳細は[docs/analytics.md](docs/analytics.md)）
+- ✅ **Vercel Analytics** - Cookieレスのアクセス解析。`deck_open`/`study_start`/`study_complete`/`review_start`/`video_return` の学習ファネルイベントも送信（Hobbyプランでは記録されず、Proで有効。同じイベントを GA4 にも送れる（測定ID設定時のみ）。詳細は[docs/analytics.md](docs/analytics.md)）
 
 **注意**: Service Workerは未実装のため、**オフラインでは利用できません**（Phase 2で対応予定）。
 
@@ -38,7 +38,7 @@ Vlingual Cardsは、YouTubeチャンネル「Vlingual Channel」の英語学習�
 - **テスト**: Vitest（62テスト）
 - **スタイリング**: カスタムCSS（CSS Variables使用）
 - **デプロイ**: Vercel（自動デプロイ）
-- **解析**: Vercel Analytics（Cookieレス）
+- **解析**: Vercel Analytics（Cookieレス）+ 任意で Google アナリティクス 4（`VITE_GA_MEASUREMENT_ID` 設定時のみ有効。Cookieを使う）
 
 ## ローカル開発
 

@@ -9,7 +9,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - 本番URL: **https://vlingual-cards.vercel.app**
 - 収録カード数: 672（`public/vocab.csv`）
 - アカウント不要・無料・広告なし。進捗はブラウザ（localStorage）に保存
-- Vercel Analytics導入済み（Cookieレス）
+- Vercel Analytics導入済み（Cookieレス）。GA4も任意で併用可（`VITE_GA_MEASUREMENT_ID` 設定時のみ有効・Cookieを使う。同じイベントを両方に送る。`docs/analytics.md`）
 
 ## Essential Commands
 
