@@ -351,6 +351,12 @@ function HelpModal({
           </ul>
         </section>
 
+        <section className="help-section">
+          <h3>🔒 プライバシー</h3>
+          <p>利用状況の把握のため、アクセス解析（Googleアナリティクス）を使っています。Cookieを使い、オプトアウトもできます。詳しくは
+            <a href="/privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>をご覧ください。</p>
+        </section>
+
         <button className="help-modal-button" onClick={onClose}>閉じる</button>
       </div>
     </div>

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Vlingual Cards のプライバシーポリシー。アクセス解析（Googleアナリティクス）の利用、Cookie、集めるデータ、オプトアウトの方法について説明します。" />
+    <meta name="theme-color" content="#a855f7" />
+    <title>プライバシーポリシー - Vlingual Cards</title>
+    <script>
+      // アプリで選んだテーマ（ダーク/ライト）に合わせる。読めなければOSの設定に従う（CSS側）
+      try {
+        var t = localStorage.getItem('theme_preference');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    </script>
+    <style>
+      :root {
+        --bg: #0f0f1a;
+        --surface: #1a1a2e;
+        --border: #a855f740;
+        --text: #ffffff;
+        --text-sub: #9ca3af;
+        --link: #c4a1fb;
+        color-scheme: dark;
+      }
+      @media (prefers-color-scheme: light) {
+        :root:not([data-theme="dark"]) {
+          --bg: #ffffff;
+          --surface: #f7f6f3;
+          --border: #e5e7eb;
+          --text: #37352f;
+          --text-sub: #5f5e5b;
+          --link: #475569;
+          color-scheme: light;
+        }
+      }
+      :root[data-theme="light"] {
+        --bg: #ffffff;
+        --surface: #f7f6f3;
+        --border: #e5e7eb;
+        --text: #37352f;
+        --text-sub: #5f5e5b;
+        --link: #475569;
+        color-scheme: light;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', 'Meiryo', sans-serif;
+        line-height: 1.8;
+      }
+      main { max-width: 720px; margin: 0 auto; padding: 24px 16px 64px; }
+      h1 { font-size: 24px; margin: 8px 0 4px; }
+      h2 { font-size: 18px; margin: 32px 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+      p, li { font-size: 16px; }
+      p { margin: 8px 0; }
+      ul { margin: 8px 0; padding-left: 1.4em; }
+      li { margin: 4px 0; }
+      a { color: var(--link); }
+      .meta, .note { color: var(--text-sub); font-size: 14px; }
+      .back { display: inline-block; margin-bottom: 8px; font-size: 15px; }
+      .box { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; margin: 12px 0; }
+      table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
+      th, td { text-align: left; vertical-align: top; padding: 8px 10px; border: 1px solid var(--border); }
+      th { background: var(--surface); white-space: nowrap; }
+      @media (max-width: 480px) { th { white-space: normal; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="back" href="/">← Vlingual Cards に戻る</a>
+      <h1>プライバシーポリシー</h1>
+      <p class="meta">最終更新: 2026年12月5日</p>
+
+      <p>
+        Vlingual Cards（以下「本アプリ」）は、YouTubeチャンネル「Vlingual Channel」の英語学習語彙を復習するためのアプリです。
+        このページでは、本アプリがどんな情報を扱うかを説明します。
+      </p>
+
+      <div class="box">
+        <p><strong>ポイント</strong></p>
+        <ul>
+          <li>アカウント登録はなく、名前・メールアドレスなどは集めません。</li>
+          <li>学習の進捗は、あなたの端末のブラウザの中だけに保存されます。</li>
+          <li>利用状況を知るために <strong>Googleアナリティクス（GA4）</strong> を使っており、<strong>Cookieを使います</strong>。</li>
+          <li>Googleアナリティクスは <a href="#optout">オプトアウト（利用の拒否）</a> できます。</li>
+        </ul>
+      </div>
+
+      <h2>1. 端末に保存されるもの（運営者には送られません）</h2>
+      <p>
+        学習の進捗（どのカードをどう評価したか）、音声のON/OFF、ダーク/ライトの設定などは、あなたの端末のブラウザ（localStorage）に保存されます。
+        これらは運営者のサーバーには送られず、運営者が見ることはできません。ブラウザのデータを消すと、これらも消えます。
+      </p>
+
+      <h2>2. アクセス解析ツール</h2>
+      <p>本アプリは、どのくらい使われているかを知るために、次の2つのアクセス解析を使っています。</p>
+      <table>
+        <thead>
+          <tr><th>ツール</th><th>提供元</th><th>Cookie</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Googleアナリティクス4（GA4）</td>
+            <td>Google LLC</td>
+            <td><strong>使います。</strong>ブラウザに、ランダムな識別番号を入れたCookie（<code>_ga</code> や <code>_ga_</code> で始まる名前）を保存します。有効期間は最長2年です。</td>
+          </tr>
+          <tr>
+            <td>Vercel Web Analytics</td>
+            <td>Vercel Inc.</td>
+            <td>使いません。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>3. 集めるデータ</h2>
+      <p>解析のために、次のようなデータが上の2つのサービスに送られます。</p>
+      <ul>
+        <li>見たページのURL（動画のIDなどを含みます）</li>
+        <li>どこから来たか（YouTubeなどの参照元や、リンクに付けた <code>utm_</code> で始まる計測用の印）</li>
+        <li>端末・ブラウザ・OSの種類、画面の大きさ、言語の設定</li>
+        <li>おおよその地域（IPアドレスから推定する国・都市レベル。GA4ではIPアドレス自体は保存されません）</li>
+        <li>
+          本アプリでの操作の記録（動画のカードを開いた、学習を始めた、学習をやり終えた、今日の復習を始めた、元の動画へ戻った）と、そのときの動画ID
+        </li>
+        <li>Cookieに入れたランダムな識別番号（Googleアナリティクスのみ）</li>
+      </ul>
+      <p><strong>集めないもの:</strong> 名前、メールアドレス、電話番号、住所、入力した文章、個々の単語ごとの学習結果や進捗のデータ。</p>
+
+      <h2>4. 何のために使うか</h2>
+      <ul>
+        <li>本アプリがどのくらい、どのように使われているかを知り、改善するため</li>
+        <li>YouTubeの動画から本アプリに来た人が、どの動画から来て、学習まで進んだかを知るため</li>
+      </ul>
+      <p>
+        広告のためには使いません。Googleアナリティクスの「Googleシグナル」と「広告のパーソナライズ」は無効にしています。
+      </p>
+
+      <h2>5. データの送り先と保存期間</h2>
+      <p>
+        データは Google LLC と Vercel Inc. に送られ、日本国外（米国など）のサーバーで処理されることがあります。
+        Googleがデータをどう扱うかは
+        <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">「Googleのサービスを使用するサイトやアプリから収集した情報のGoogleによる使用」</a>
+        と
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Googleのプライバシーポリシー</a>
+        をご覧ください。
+      </p>
+      <p>Googleアナリティクスのデータは、最長14か月で自動的に削除されます。</p>
+
+      <h2 id="optout">6. オプトアウト（Googleアナリティクスを使わせない方法）</h2>
+      <p>次のどちらかで、Googleアナリティクスへのデータ送信を止められます。止めても、本アプリの機能はこれまでどおり使えます。</p>
+      <ul>
+        <li>
+          <strong>Googleアナリティクス オプトアウト アドオンを入れる（おすすめ）</strong><br />
+          Googleが配布している、ブラウザの拡張機能です。
+          <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">https://tools.google.com/dlpage/gaoptout</a><br />
+          <span class="note">パソコン向けのブラウザ用です。スマートフォンのブラウザでは使えないことが多いので、その場合は下の方法か、パソコンでの設定をご利用ください。</span>
+        </li>
+        <li>
+          <strong>ブラウザのCookie設定を使う</strong><br />
+          このサイトのCookieを拒否・削除すると、同じ人の訪問を結びつけられなくなります。
+          <span class="note">（訪問そのものの記録は残る場合があります。）</span>
+        </li>
+      </ul>
+      <p>
+        Vercel Web Analytics はCookieを使わないため、Cookieの設定では止まりません。
+        広告やトラッキングを防ぐ機能のあるブラウザや拡張機能を使うと、送信が止まる場合があります。
+      </p>
+
+      <h2>7. このポリシーの変更</h2>
+      <p>内容を変えるときは、このページを更新し、上の「最終更新」の日付を書き換えます。</p>
+
+      <h2>8. 運営者・お問い合わせ</h2>
+      <p>
+        運営: Vlingual Channel（開発者: w-udagawa）<br />
+        お問い合わせ: <a href="https://youtube.com/@VlingualChannel" target="_blank" rel="noopener">YouTubeチャンネル「Vlingual Channel」</a>のコメント欄などからご連絡ください。
+      </p>
+
+      <p style="margin-top: 32px"><a class="back" href="/">← Vlingual Cards に戻る</a></p>
+    </main>
+  </body>
+</html>
