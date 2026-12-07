@@ -1,6 +1,7 @@
 import { groupCardsByCast } from './lib/catalog';
 import { readPreference, writePreference } from './lib/preferences';
 import { trackEvent } from './lib/analytics';
+import { shouldOfferInstall } from './lib/installPrompt';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import './App.css';
 import type { VocabCard, VideoGroup, CastGroup } from './types';
@@ -363,14 +364,14 @@ function HelpModal({
   );
 }
 
-// PWAインストールバナー
+// PWAインストール案内。画面の流れの中に置くカード（固定表示にしない = ボタンに重ならない）。
+// いつ出すかは lib/installPrompt.ts の shouldOfferInstall が決める
 function InstallBanner({ onDismiss }: { onDismiss: () => void }) {
   return (
-    <div className="install-banner">
-      <button className="install-banner-close" onClick={onDismiss}>×</button>
-      <div className="install-banner-icon">📲</div>
+    <aside className="install-banner" aria-label="ホーム画面に追加の案内">
+      <button className="install-banner-close" onClick={onDismiss} aria-label="案内を閉じる">×</button>
       <div className="install-banner-content">
-        <h3>ホーム画面に追加できます</h3>
+        <h3>📲 ホーム画面に追加できます</h3>
         <p className="install-banner-subtitle">アプリのように使えて、学習の進捗も消えにくくなります</p>
         <div className="install-banner-steps">
           <div className="install-step">
@@ -380,9 +381,8 @@ function InstallBanner({ onDismiss }: { onDismiss: () => void }) {
             <strong>Android:</strong> Chrome のメニュー → 「ホーム画面に追加」
           </div>
         </div>
-        <button className="install-banner-button" onClick={onDismiss}>閉じる</button>
       </div>
-    </div>
+    </aside>
   );
 }
 
@@ -435,7 +435,9 @@ function App() {
   const [audioEnabled, setAudioEnabled] = useState(false);
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
   const [showHelp, setShowHelp] = useState(false);
-  const [showInstallBanner, setShowInstallBanner] = useState(false);
+  // インストール案内: 閉じた記録・standalone起動かどうかだけを持つ（出す場所は描画時に決める）
+  const [installDismissed, setInstallDismissed] = useState(true);
+  const [isStandalone, setIsStandalone] = useState(false);
   const [vocabListSource, setVocabListSource] = useState<VocabListSource | null>(null);
   const [vocabListFilter, setVocabListFilter] = useState<'all' | 'unchecked' | 'checked'>('all');
   const [agencyOrder, setAgencyOrder] = useState<string[]>([]);
@@ -772,7 +774,7 @@ function App() {
 
   // インストールバナーを閉じる
   const handleDismissInstallBanner = () => {
-    setShowInstallBanner(false);
+    setInstallDismissed(true);
     writePreference(INSTALL_BANNER_DISMISSED_KEY, 'true');
   };
 
@@ -902,16 +904,17 @@ function App() {
     loadSettings();
     loadCSV();
 
-    // PWAインストールバナー（初回のみ・すでにインストール済みなら出さない）
-    const dismissed = readPreference(INSTALL_BANNER_DISMISSED_KEY);
-    const isStandalone =
-      window.matchMedia('(display-mode: standalone)').matches ||
-      (navigator as Navigator & { standalone?: boolean }).standalone === true;
-    const installTimer = !dismissed && !isStandalone
-      ? setTimeout(() => setShowInstallBanner(true), 3000)
-      : undefined;
+    // PWAインストール案内の前提（時間経過では出さない。出す場所は installBannerFor で決める）
+    setInstallDismissed(readPreference(INSTALL_BANNER_DISMISSED_KEY) !== null);
+    try {
+      setIsStandalone(
+        window.matchMedia('(display-mode: standalone)').matches ||
+        (navigator as Navigator & { standalone?: boolean }).standalone === true
+      );
+    } catch {
+      // 判定できない環境では「未インストール」として扱う
+    }
     return () => {
-      clearTimeout(installTimer);
       if (rateTimerRef.current !== null) clearTimeout(rateTimerRef.current);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1044,7 +1047,12 @@ function App() {
     </div>
   );
 
-  const installBanner = showInstallBanner && <InstallBanner onDismiss={handleDismissInstallBanner} />;
+  // 学習中は出さない。完了画面か、学習記録がある人のホームにだけ出す
+  const hasProgress = Object.keys(progress).length > 0;
+  const installBannerFor = (place: 'home' | 'study' | 'complete') =>
+    shouldOfferInstall({ dismissed: installDismissed, standalone: isStandalone, place, hasProgress }) && (
+      <InstallBanner onDismiss={handleDismissInstallBanner} />
+    );
 
   // ローディング画面
   if (loading) {
@@ -1097,6 +1105,8 @@ function App() {
               </span>
             </button>
           )}
+
+          {installBannerFor('home')}
 
           <h2 className="gallery-title">🎤 キャスト一覧</h2>
 
@@ -1200,7 +1210,6 @@ function App() {
         )}
 
         {helpModal}
-        {installBanner}
       </div>
     );
   }
@@ -1455,13 +1464,13 @@ function App() {
                 一覧へ戻る
               </button>
             </div>
+            {installBannerFor('complete')}
           </div>
         )}
       </main>
 
       {vocabListModal}
       {helpModal}
-      {installBanner}
     </div>
   );
 }

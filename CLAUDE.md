@@ -191,7 +191,7 @@ import { VocabCard, SAMPLE_DATA } from './types';
 
 **機能**:
 - ヘルプモーダル（使い方 + 学習データの引っ越し）
-- インストール促進バナー（**インストール済み=standalone表示なら出ない**。閉じたら `install_banner_dismissed` に記録）
+- インストール案内（**学習中には出さない**。出すのはセット完了画面と、学習記録がある人のホームだけ。画面の流れの中に置くカードで、ボタンに重ならない。判定は `src/lib/installPrompt.ts`。**インストール済み=standalone表示なら出ない**。閉じたら `install_banner_dismissed` に記録）
 - **Service Workerは未実装 → オフラインは非対応（Phase 2予定）**
 
 ## Deployment

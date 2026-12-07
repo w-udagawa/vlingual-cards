@@ -877,172 +877,82 @@
 }
 
 /* ============================================
-   PWAインストールバナースタイル
+   PWAインストール案内
+   画面の流れの中に置くカード。position: fixed にしない
+   （以前は下から重なって評価ボタンを塞いでいた）。
+   出す場所の判定は src/lib/installPrompt.ts
    ============================================ */
 
 .install-banner {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: linear-gradient(135deg, var(--primary) 0%, #8b5cf6 100%);
-  color: white;
-  padding: 20px;
-  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.3);
-  z-index: 900;
-  animation: slideUp 0.3s ease-out;
-}
-
-@keyframes slideUp {
-  from {
-    transform: translateY(100%);
-  }
-  to {
-    transform: translateY(0);
-  }
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto 24px;
+  padding: 14px 16px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: var(--accent-wash);
+  color: var(--text);
+  text-align: left;
 }
 
 .install-banner-close {
   position: absolute;
-  top: 12px;
-  right: 12px;
-  background: rgba(255, 255, 255, 0.2);
-  border: none;
-  color: white;
-  font-size: 24px;
-  cursor: pointer;
-  line-height: 1;
-  padding: 0;
-  width: 28px;
-  height: 28px;
+  top: 4px;
+  right: 4px;
+  width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 6px;
-  transition: all 0.2s ease;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
 }
 
 .install-banner-close:hover {
-  background: rgba(255, 255, 255, 0.3);
+  background: var(--border);
 }
 
-.install-banner-icon {
-  font-size: 48px;
-  text-align: center;
-  margin-bottom: 12px;
-}
-
-.install-banner-content h3 {
-  font-size: 20px;
-  font-weight: 700;
+.install-banner .install-banner-content h3 {
   margin: 0 0 4px 0;
-  text-align: center;
-  color: white;
+  padding-right: 40px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
 }
 
-.install-banner-subtitle {
-  font-size: 14px;
-  opacity: 0.9;
-  margin: 0 0 16px 0;
-  text-align: center;
+.install-banner .install-banner-subtitle {
+  margin: 0 0 10px 0;
+  font-size: 13px;
+  color: var(--text-secondary);
 }
 
 .install-banner-steps {
-  background: rgba(255, 255, 255, 0.15);
-  border-radius: 8px;
-  padding: 12px;
-  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .install-step {
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.6;
-  margin-bottom: 8px;
-}
-
-.install-step:last-child {
-  margin-bottom: 0;
+  color: var(--text);
 }
 
 .install-step strong {
-  display: inline-block;
-  min-width: 110px;
+  display: block;
   font-weight: 600;
 }
 
-.install-banner-button {
-  width: 100%;
-  padding: 12px;
-  background: white;
-  border: none;
-  border-radius: 8px;
-  color: var(--primary);
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.install-banner-button:hover {
-  background: rgba(255, 255, 255, 0.9);
-  transform: translateY(-2px);
-}
-
-/* レスポンシブ対応 */
-@media (max-width: 768px) {
-  .install-banner {
-    padding: 16px;
-  }
-
-  .install-banner-icon {
-    font-size: 40px;
-    margin-bottom: 8px;
-  }
-
-  .install-banner-content h3 {
-    font-size: 18px;
-  }
-
-  .install-banner-subtitle {
-    font-size: 13px;
-    margin-bottom: 12px;
-  }
-
-  .install-step {
-    font-size: 13px;
-  }
-}
-
-@media (max-width: 480px) {
-  .install-banner {
-    padding: 14px;
-  }
-
-  .install-banner-icon {
-    font-size: 36px;
-  }
-
-  .install-banner-content h3 {
-    font-size: 17px;
-    padding-right: 32px;
-  }
-
-  .install-banner-subtitle {
-    font-size: 12px;
-  }
-
-  .install-banner-steps {
-    padding: 10px;
-  }
-
-  .install-step {
-    font-size: 12px;
-  }
-
-  .install-step strong {
-    min-width: 100px;
-    font-size: 12px;
-  }
+/* 完了画面では操作ボタンの下に、少し離して置く */
+.completion-message .install-banner {
+  margin: 8px auto 0;
 }
 
 /* ============================================
@@ -1589,11 +1499,6 @@
   background: #475569;
 }
 
-/* インストールバナーアイコン */
-[data-theme="light"] .install-banner-icon {
-  background: linear-gradient(135deg, #64748B 0%, #475569 100%);
-}
-
 /* 語彙テーブル行ホバー */
 [data-theme="light"] .vocab-list-table tbody tr:hover {
   background: rgba(100, 116, 139, 0.03);
@@ -1629,11 +1534,6 @@
 
 /* 全動画カード - ブルーグレーグラデーション */
 [data-theme="light"] .video-card-all {
-  background: linear-gradient(135deg, #64748B 0%, #475569 100%);
-}
-
-/* インストールバナー - ブルーグレーグラデーション */
-[data-theme="light"] .install-banner {
   background: linear-gradient(135deg, #64748B 0%, #475569 100%);
 }
 
