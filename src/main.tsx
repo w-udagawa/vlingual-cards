@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { inject } from '@vercel/analytics'
+import '@fontsource/space-grotesk/latin-300.css'
 import './index.css'
 import App from './App.tsx'
 import { initGa4 } from './lib/ga4'
