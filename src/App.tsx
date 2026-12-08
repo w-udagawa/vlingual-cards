@@ -179,7 +179,7 @@ function VocabListModal({
       >
         <div className="modal-head">
           <h2 id="vocab-list-title">{title}</h2>
-          <button className="icon-button vocab-list-close" onClick={onClose} aria-label="閉じる">
+          <button className="icon-button vocab-list-close" onClick={onClose} aria-label="閉じる" autoFocus>
             <Icon name="close" />
           </button>
         </div>
@@ -303,7 +303,7 @@ function HelpModal({
       >
         <div className="modal-head">
           <h2 id="help-title">使い方</h2>
-          <button className="icon-button help-modal-close" onClick={onClose} aria-label="閉じる">
+          <button className="icon-button help-modal-close" onClick={onClose} aria-label="閉じる" autoFocus>
             <Icon name="close" />
           </button>
         </div>
@@ -1263,6 +1263,7 @@ function App() {
                   className="icon-button help-modal-close"
                   onClick={() => setShowAgencyOrderModal(false)}
                   aria-label="閉じる"
+                  autoFocus
                 >
                   <Icon name="close" />
                 </button>

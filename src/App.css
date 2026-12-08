@@ -16,7 +16,7 @@
 
 /* 等幅ラベルの代わり：小さく字間を広げた補足ラベル */
 .mono-label {
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: .08em;
   color: var(--label);
   font-weight: 500;
@@ -387,7 +387,7 @@
 }
 
 .video-word-count {
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: .04em;
   color: var(--label);
 }
@@ -422,7 +422,7 @@
 }
 
 .all-videos-subtitle {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--label);
 }
 
@@ -579,7 +579,7 @@
   border-radius: 10px;
   background: var(--well);
   box-shadow: var(--shadow-well);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   color: var(--text-sub);
 }
@@ -604,7 +604,7 @@
 }
 
 .part-tag {
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: .06em;
   color: var(--label);
 }
@@ -747,7 +747,7 @@
 }
 
 .rating-sub {
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: .02em;
   color: var(--label);
   line-height: 1.3;
@@ -1130,7 +1130,7 @@
 .vocab-list-table th {
   padding: 10px 12px;
   text-align: left;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   letter-spacing: .06em;
   color: var(--label);
